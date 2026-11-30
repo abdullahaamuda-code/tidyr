@@ -1,0 +1,70 @@
+{
+  "stacks": [
+    {
+      "id": "tauri",
+      "name": "Tauri (Rust + Node)",
+      "markers": ["src-tauri/Cargo.toml"],
+      "junkDirs": [
+        { "dir": "src-tauri/target", "tier": "REGEN", "reason": "Rust/Tauri compiled build artifacts (can be 10-40+ GB).", "regenCost": "high" }
+      ]
+    },
+    {
+      "id": "node",
+      "name": "Node.js",
+      "markers": ["package.json"],
+      "junkDirs": [
+        { "dir": "node_modules", "tier": "REGEN", "reason": "npm/pnpm installed dependencies; re-installable via package manager.", "regenCost": "medium", "minStaleDays": 30 },
+        { "dir": ".next", "tier": "REGEN", "reason": "Next.js build cache.", "regenCost": "low" },
+        { "dir": ".nuxt", "tier": "REGEN", "reason": "Nuxt build cache.", "regenCost": "low" },
+        { "dir": ".turbo", "tier": "REGEN", "reason": "Turborepo cache.", "regenCost": "low" },
+        { "dir": ".parcel-cache", "tier": "REGEN", "reason": "Parcel bundler cache.", "regenCost": "low" },
+        { "dir": ".vite", "tier": "REGEN", "reason": "Vite cache.", "regenCost": "low" },
+        { "dir": "coverage", "tier": "SAFE", "reason": "Test coverage output.", "regenCost": "low" },
+        { "dir": "dist", "tier": "REGEN", "reason": "Compiled output directory (only if gitignored).", "regenCost": "low", "requireGitignored": true },
+        { "dir": "build", "tier": "REGEN", "reason": "Build output directory (only if gitignored).", "regenCost": "low", "requireGitignored": true }
+      ]
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "markers": ["Cargo.toml"],
+      "junkDirs": [
+        { "dir": "target", "tier": "REGEN", "reason": "Cargo build target directory.", "regenCost": "high" }
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "markers": ["pyproject.toml", "requirements.txt"],
+      "junkDirs": [
+        { "dir": "__pycache__", "tier": "SAFE", "reason": "Python bytecode cache.", "regenCost": "none" },
+        { "dir": ".pytest_cache", "tier": "SAFE", "reason": "Pytest cache.", "regenCost": "none" },
+        { "dir": ".mypy_cache", "tier": "SAFE", "reason": "Mypy typecheck cache.", "regenCost": "low" },
+        { "dir": ".ruff_cache", "tier": "SAFE", "reason": "Ruff linter cache.", "regenCost": "none" },
+        { "dir": ".venv", "tier": "REVIEW", "reason": "Python virtual environment; re-creatable from requirements.", "regenCost": "medium" },
+        { "dir": "venv", "tier": "REVIEW", "reason": "Python virtual environment; re-creatable from requirements.", "regenCost": "medium" }
+      ]
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter / Dart",
+      "markers": ["pubspec.yaml"],
+      "junkDirs": [
+        { "dir": ".dart_tool", "tier": "REGEN", "reason": "Dart tooling cache.", "regenCost": "low" },
+        { "dir": "build", "tier": "REGEN", "reason": "Flutter build output.", "regenCost": "medium" },
+        { "dir": "android/.gradle", "tier": "REGEN", "reason": "Android Gradle cache inside Flutter.", "regenCost": "medium" },
+        { "dir": "android/app/build", "tier": "REGEN", "reason": "Android build output inside Flutter.", "regenCost": "medium" }
+      ]
+    },
+    {
+      "id": "dotnet",
+      "name": ".NET",
+      "markers": ["*.csproj", "*.sln"],
+      "junkDirs": [
+        { "dir": "bin", "tier": "REGEN", "reason": ".NET compiled binaries.", "regenCost": "low" },
+        { "dir": "obj", "tier": "REGEN", "reason": ".NET intermediate build objects.", "regenCost": "low" },
+        { "dir": ".vs", "tier": "SAFE", "reason": "Visual Studio per-solution cache.", "regenCost": "none" }
+      ]
+    }
+  ]
+}

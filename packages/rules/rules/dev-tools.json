@@ -1,0 +1,233 @@
+[
+  {
+    "id": "dev-npm-cache",
+    "category": "dev-tool",
+    "name": "npm Cache",
+    "paths": ["%LOCALAPPDATA%\\npm-cache", "%APPDATA%\\npm-cache"],
+    "tier": "REGEN",
+    "reason": "npm package download cache; packages will re-download if needed.",
+    "regenCost": "medium",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "dev-pnpm-store",
+    "category": "dev-tool",
+    "name": "pnpm Store",
+    "paths": ["%LOCALAPPDATA%\\pnpm\\store"],
+    "tier": "REGEN",
+    "reason": "pnpm content-addressable store; re-downloaded if needed.",
+    "regenCost": "medium",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "dev-pip-cache",
+    "category": "dev-tool",
+    "name": "pip Cache",
+    "paths": ["%LOCALAPPDATA%\\pip\\Cache"],
+    "tier": "REGEN",
+    "reason": "Python pip wheel and HTTP cache.",
+    "regenCost": "low",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "dev-uv-cache",
+    "category": "dev-tool",
+    "name": "uv Cache",
+    "paths": ["%LOCALAPPDATA%\\uv\\cache"],
+    "tier": "REGEN",
+    "reason": "Python uv package cache.",
+    "regenCost": "medium",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "dev-cargo-registry",
+    "category": "dev-tool",
+    "name": "Cargo Registry Cache",
+    "paths": ["%USERPROFILE%\\.cargo\\registry\\cache", "%USERPROFILE%\\.cargo\\registry\\src"],
+    "tier": "REGEN",
+    "reason": "Rust crate source and compressed archives; re-downloaded on build.",
+    "regenCost": "medium",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "dev-rustup-toolchains",
+    "category": "dev-tool",
+    "name": "Rustup Toolchains",
+    "paths": ["%USERPROFILE%\\.rustup\\toolchains"],
+    "tier": "REVIEW",
+    "reason": "Installed Rust toolchains; keep active ones, remove old/unused ones.",
+    "regenCost": "high",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "dev-go-build",
+    "category": "dev-tool",
+    "name": "Go Build Cache",
+    "paths": ["%LOCALAPPDATA%\\go-build"],
+    "tier": "REGEN",
+    "reason": "Go compiler build cache.",
+    "regenCost": "low",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "dev-gradle-caches",
+    "category": "dev-tool",
+    "name": "Gradle Caches",
+    "paths": ["%USERPROFILE%\\.gradle\\caches", "%USERPROFILE%\\.gradle\\daemon"],
+    "tier": "REGEN",
+    "reason": "Gradle dependency and build caches.",
+    "regenCost": "high",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "dev-gradle-wrapper",
+    "category": "dev-tool",
+    "name": "Gradle Wrapper Dists",
+    "paths": ["%USERPROFILE%\\.gradle\\wrapper\\dists"],
+    "tier": "REGEN",
+    "reason": "Downloaded Gradle wrapper distributions.",
+    "regenCost": "medium",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "dev-pub-cache",
+    "category": "dev-tool",
+    "name": "Dart/Flutter Pub Cache",
+    "paths": ["%LOCALAPPDATA%\\Pub\\Cache", "%USERPROFILE%\\.pub-cache"],
+    "tier": "REGEN",
+    "reason": "Dart and Flutter package cache.",
+    "regenCost": "medium",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "dev-android-cache",
+    "category": "dev-tool",
+    "name": "Android Tool Cache",
+    "paths": ["%USERPROFILE%\\.android\\cache"],
+    "tier": "SAFE",
+    "reason": "Android SDK/AVD temporary cache.",
+    "regenCost": "none",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "dev-android-sdk",
+    "category": "dev-tool",
+    "name": "Android SDK",
+    "paths": ["%LOCALAPPDATA%\\Android\\Sdk\\system-images", "%LOCALAPPDATA%\\Android\\Sdk\\ndk"],
+    "tier": "REVIEW",
+    "reason": "Large Android SDK system images and NDKs; review per version.",
+    "regenCost": "high",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "dev-vs-component-cache",
+    "category": "dev-tool",
+    "name": "Visual Studio ComponentModelCache",
+    "paths": ["%LOCALAPPDATA%\\Microsoft\\VisualStudio\\*\\ComponentModelCache"],
+    "tier": "SAFE",
+    "reason": "Visual Studio MEF cache; rebuilt on next launch.",
+    "regenCost": "low",
+    "requiresAdmin": false,
+    "preChecks": [{ "type": "processNotRunning", "processNames": ["devenv.exe"] }]
+  },
+  {
+    "id": "dev-vs-programdata-packages",
+    "category": "dev-tool",
+    "name": "Visual Studio Installer Packages",
+    "paths": ["%PROGRAMDATA%\\Microsoft\\VisualStudio\\Packages"],
+    "tier": "REVIEW",
+    "reason": "Visual Studio offline installer package cache.",
+    "regenCost": "high",
+    "requiresAdmin": true,
+    "preChecks": []
+  },
+  {
+    "id": "dev-playwright",
+    "category": "dev-tool",
+    "name": "Playwright Browsers",
+    "paths": ["%LOCALAPPDATA%\\ms-playwright"],
+    "tier": "REGEN",
+    "reason": "Downloaded Playwright browser binaries.",
+    "regenCost": "high",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "dev-playwright-mcp",
+    "category": "dev-tool",
+    "name": "Playwright MCP Browsers",
+    "paths": ["%LOCALAPPDATA%\\ms-playwright-mcp"],
+    "tier": "REGEN",
+    "reason": "Playwright MCP browser cache.",
+    "regenCost": "high",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "dev-camoufox",
+    "category": "dev-tool",
+    "name": "Camoufox Browser Cache",
+    "paths": ["%LOCALAPPDATA%\\camoufox"],
+    "tier": "REVIEW",
+    "reason": "Camoufox anti-detect browser binaries and cache.",
+    "regenCost": "high",
+    "requiresAdmin": false,
+    "preChecks": [{ "type": "processNotRunning", "processNames": ["camoufox.exe"] }]
+  },
+  {
+    "id": "dev-codex-runtimes",
+    "category": "dev-tool",
+    "name": "Codex Runtimes Cache",
+    "paths": ["%USERPROFILE%\\.cache\\codex-runtimes"],
+    "tier": "REVIEW",
+    "reason": "Cached Codex CLI runtimes.",
+    "regenCost": "high",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "dev-opencode-cache",
+    "category": "dev-tool",
+    "name": "OpenCode Cache",
+    "paths": ["%USERPROFILE%\\.cache\\opencode"],
+    "tier": "REGEN",
+    "reason": "OpenCode CLI cache.",
+    "regenCost": "low",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "dev-huggingface-cache",
+    "category": "dev-tool",
+    "name": "HuggingFace Model Cache",
+    "paths": ["%USERPROFILE%\\.cache\\huggingface"],
+    "tier": "REVIEW",
+    "reason": "Downloaded HuggingFace models and tokenizers.",
+    "regenCost": "high",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "dev-zcode-cache",
+    "category": "dev-tool",
+    "name": "ZCode CLI & Workspace Cache",
+    "paths": ["%USERPROFILE%\\.zcode\\cli", "%USERPROFILE%\\.zcode\\workspace", "%USERPROFILE%\\.zcode\\tmp"],
+    "tier": "REVIEW",
+    "reason": "ZCode CLI binaries and workspace state.",
+    "regenCost": "high",
+    "requiresAdmin": false,
+    "preChecks": []
+  }
+]

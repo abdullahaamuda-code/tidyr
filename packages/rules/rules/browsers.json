@@ -1,0 +1,72 @@
+[
+  {
+    "id": "browser-chrome-cache",
+    "category": "browser",
+    "name": "Google Chrome Cache",
+    "paths": [
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Cache",
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Code Cache",
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\GPUCache",
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Service Worker\\CacheStorage",
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\DawnCache",
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\ShaderCache",
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\GrShaderCache"
+    ],
+    "tier": "SAFE",
+    "reason": "Chrome disk/shader/code caches; logins and bookmarks are untouched.",
+    "regenCost": "low",
+    "requiresAdmin": false,
+    "preChecks": [{ "type": "processNotRunning", "processNames": ["chrome.exe"] }]
+  },
+  {
+    "id": "browser-edge-cache",
+    "category": "browser",
+    "name": "Microsoft Edge Cache",
+    "paths": [
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Cache",
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Code Cache",
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\GPUCache",
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Service Worker\\CacheStorage",
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\DawnCache",
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\ShaderCache",
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\GrShaderCache"
+    ],
+    "tier": "SAFE",
+    "reason": "Edge disk/shader/code caches; logins and bookmarks are untouched.",
+    "regenCost": "low",
+    "requiresAdmin": false,
+    "preChecks": [{ "type": "processNotRunning", "processNames": ["msedge.exe"] }]
+  },
+  {
+    "id": "browser-brave-cache",
+    "category": "browser",
+    "name": "Brave Browser Cache",
+    "paths": [
+      "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Cache",
+      "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Code Cache",
+      "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\GPUCache",
+      "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Service Worker\\CacheStorage",
+      "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\DawnCache"
+    ],
+    "tier": "SAFE",
+    "reason": "Brave disk/shader/code caches; logins and bookmarks are untouched.",
+    "regenCost": "low",
+    "requiresAdmin": false,
+    "preChecks": [{ "type": "processNotRunning", "processNames": ["brave.exe"] }]
+  },
+  {
+    "id": "browser-firefox-cache",
+    "category": "browser",
+    "name": "Firefox Cache",
+    "paths": [
+      "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\\*\\cache2",
+      "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\\*\\startupCache",
+      "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\\*\\shader-cache"
+    ],
+    "tier": "SAFE",
+    "reason": "Firefox disk and shader caches; logins and bookmarks are untouched.",
+    "regenCost": "low",
+    "requiresAdmin": false,
+    "preChecks": [{ "type": "processNotRunning", "processNames": ["firefox.exe"] }]
+  }
+]

@@ -1,0 +1,88 @@
+[
+  {
+    "id": "app-vscode-cache",
+    "category": "app-cache",
+    "name": "VS Code Cache",
+    "paths": [
+      "%APPDATA%\\Code\\Cache",
+      "%APPDATA%\\Code\\CachedData",
+      "%APPDATA%\\Code\\CachedExtensionVSIXs",
+      "%APPDATA%\\Code\\Code Cache",
+      "%APPDATA%\\Code\\GPUCache",
+      "%APPDATA%\\Code\\logs"
+    ],
+    "tier": "SAFE",
+    "reason": "VS Code caches and old logs; settings and extensions remain intact.",
+    "regenCost": "low",
+    "requiresAdmin": false,
+    "preChecks": [{ "type": "processNotRunning", "processNames": ["Code.exe"] }]
+  },
+  {
+    "id": "app-claude-cache",
+    "category": "app-cache",
+    "name": "Claude Desktop Cache",
+    "paths": [
+      "%APPDATA%\\Claude\\Cache",
+      "%APPDATA%\\Claude\\Code Cache",
+      "%APPDATA%\\Claude\\GPUCache",
+      "%APPDATA%\\Claude\\DawnCache",
+      "%APPDATA%\\Claude\\logs"
+    ],
+    "tier": "SAFE",
+    "reason": "Claude Desktop Chromium caches and logs.",
+    "regenCost": "low",
+    "requiresAdmin": false,
+    "preChecks": [{ "type": "processNotRunning", "processNames": ["Claude.exe"] }]
+  },
+  {
+    "id": "app-anthropic-claude-local",
+    "category": "app-cache",
+    "name": "AnthropicClaude Local App Cache",
+    "paths": ["%LOCALAPPDATA%\\AnthropicClaude\\packages"],
+    "tier": "REVIEW",
+    "reason": "Installer packages for Claude Desktop updates.",
+    "regenCost": "medium",
+    "requiresAdmin": false,
+    "preChecks": [{ "type": "processNotRunning", "processNames": ["Claude.exe"] }]
+  },
+  {
+    "id": "app-electron-cache",
+    "category": "app-cache",
+    "name": "Electron & Electron-Builder Cache",
+    "paths": [
+      "%LOCALAPPDATA%\\electron\\Cache",
+      "%LOCALAPPDATA%\\electron-builder\\Cache"
+    ],
+    "tier": "REGEN",
+    "reason": "Cached Electron binaries and builder toolchains; re-downloaded on build.",
+    "regenCost": "medium",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "app-d3ds-cache",
+    "category": "app-cache",
+    "name": "Direct3D Shader Cache",
+    "paths": ["%LOCALAPPDATA%\\D3DSCache"],
+    "tier": "SAFE",
+    "reason": "Windows Direct3D shader cache; rebuilt automatically on launch.",
+    "regenCost": "low",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "app-roblox-cache",
+    "category": "app-cache",
+    "name": "Roblox Cache & Logs",
+    "paths": [
+      "%LOCALAPPDATA%\\Roblox\\logs",
+      "%LOCALAPPDATA%\\Roblox\\Downloads",
+      "%LOCALAPPDATA%\\Roblox\\Versions"
+    ],
+    "tier": "REVIEW",
+    "reason": "Roblox client downloads, old versions, and logs.",
+    "regenCost": "medium",
+    "requiresAdmin": false,
+    "preChecks": [{ "type": "processNotRunning", "processNames": ["RobloxPlayerBeta.exe"] }]
+  }
+]

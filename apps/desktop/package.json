@@ -1,0 +1,30 @@
+{
+  "name": "@spotless/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/gen-icon.mjs && tsc -p tsconfig.json && node scripts/bundle-main.mjs && vite build",
+    "dist:win": "pnpm build && electron-builder --win",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@spotless/core": "workspace:*",
+    "@spotless/llm": "workspace:*",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.1",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "vite": "^6.0.3"
+  }
+}

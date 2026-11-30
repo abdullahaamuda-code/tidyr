@@ -1,0 +1,13 @@
+{
+  "name": "@spotless/rules",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./rules/*": "./rules/*"
+  },
+  "scripts": {
+    "typecheck": "echo ok",
+    "build": "echo ok"
+  }
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "sys-user-temp",
+    "category": "system",
+    "name": "User Temp",
+    "paths": ["%TEMP%", "%LOCALAPPDATA%\\Temp"],
+    "tier": "SAFE",
+    "reason": "Temporary files created by applications; safe to remove if older than 1 day.",
+    "regenCost": "none",
+    "requiresAdmin": false,
+    "preChecks": [{ "type": "minAgeDays", "days": 1 }]
+  },
+  {
+    "id": "sys-windows-temp",
+    "category": "system",
+    "name": "Windows System Temp",
+    "paths": ["C:\\Windows\\Temp"],
+    "tier": "SAFE",
+    "reason": "System-wide temporary files; safe to clean with admin rights.",
+    "regenCost": "none",
+    "requiresAdmin": true,
+    "preChecks": [{ "type": "minAgeDays", "days": 1 }]
+  },
+  {
+    "id": "sys-recycle-bin",
+    "category": "system",
+    "name": "Recycle Bin",
+    "paths": ["C:\\$Recycle.Bin"],
+    "tier": "SAFE",
+    "reason": "Deleted files waiting in your Recycle Bin.",
+    "regenCost": "none",
+    "requiresAdmin": false,
+    "preChecks": [],
+    "command": "cleanmgr-recycle-bin"
+  },
+  {
+    "id": "sys-thumb-cache",
+    "category": "system",
+    "name": "Thumbnail and Icon Cache",
+    "paths": [
+      "%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer\\thumbcache_*.db",
+      "%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer\\iconcache_*.db"
+    ],
+    "tier": "SAFE",
+    "reason": "Windows Explorer thumbnail and icon caches; rebuilt automatically.",
+    "regenCost": "low",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "sys-inetcache",
+    "category": "system",
+    "name": "Windows INetCache",
+    "paths": ["%LOCALAPPDATA%\\Microsoft\\Windows\\INetCache"],
+    "tier": "SAFE",
+    "reason": "Legacy Windows/IE/WinINet HTTP cache.",
+    "regenCost": "none",
+    "requiresAdmin": false,
+    "preChecks": []
+  },
+  {
+    "id": "sys-wer",
+    "category": "system",
+    "name": "Windows Error Reporting",
+    "paths": [
+      "%LOCALAPPDATA%\\Microsoft\\Windows\\WER",
+      "%PROGRAMDATA%\\Microsoft\\Windows\\WER"
+    ],
+    "tier": "SAFE",
+    "reason": "Old Windows Error Reporting crash logs and queues.",
+    "regenCost": "none",
+    "requiresAdmin": true,
+    "preChecks": []
+  },
+  {
+    "id": "sys-crash-dumps",
+    "category": "system",
+    "name": "Crash Dumps",
+    "paths": [
+      "%LOCALAPPDATA%\\CrashDumps",
+      "C:\\Windows\\Minidump",
+      "C:\\Windows\\MEMORY.DMP",
+      "C:\\Windows\\LiveKernelReports"
+    ],
+    "tier": "SAFE",
+    "reason": "Application and kernel crash dump files.",
+    "regenCost": "none",
+    "requiresAdmin": true,
+    "preChecks": []
+  },
+  {
+    "id": "sys-wu-download",
+    "category": "system",
+    "name": "Windows Update Download Cache",
+    "paths": ["C:\\Windows\\SoftwareDistribution\\Download"],
+    "tier": "SAFE",
+    "reason": "Downloaded Windows Update installers already applied.",
+    "regenCost": "low",
+    "requiresAdmin": true,
+    "preChecks": [{ "type": "serviceStop", "services": ["wuauserv", "bits"] }]
+  },
+  {
+    "id": "sys-panther-logs",
+    "category": "system",
+    "name": "Windows Setup Panther Logs",
+    "paths": ["C:\\Windows\\Panther"],
+    "tier": "SAFE",
+    "reason": "Windows setup/upgrade diagnostic logs.",
+    "regenCost": "none",
+    "requiresAdmin": true,
+    "preChecks": []
+  },
+  {
+    "id": "sys-cbs-logs",
+    "category": "system",
+    "name": "Windows CBS Logs",
+    "paths": ["C:\\Windows\\Logs\\CBS"],
+    "tier": "SAFE",
+    "reason": "Component-Based Servicing diagnostic logs.",
+    "regenCost": "none",
+    "requiresAdmin": true,
+    "preChecks": []
+  },
+  {
+    "id": "sys-dism-logs",
+    "category": "system",
+    "name": "Windows DISM Logs",
+    "paths": ["C:\\Windows\\Logs\\DISM"],
+    "tier": "SAFE",
+    "reason": "DISM servicing diagnostic logs.",
+    "regenCost": "none",
+    "requiresAdmin": true,
+    "preChecks": []
+  },
+  {
+    "id": "sys-package-cache",
+    "category": "system",
+    "name": "Windows Package Cache",
+    "paths": ["%PROGRAMDATA%\\Package Cache"],
+    "tier": "REVIEW",
+    "reason": "Installer bootstrapper cache; some apps need it for repair or uninstall.",
+    "regenCost": "medium",
+    "requiresAdmin": true,
+    "preChecks": []
+  }
+]

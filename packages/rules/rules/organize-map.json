@@ -1,0 +1,31 @@
+{
+  "extensionDestinations": {
+    ".pdf": "Documents\\PDFs",
+    ".docx": "Documents",
+    ".doc": "Documents",
+    ".xlsx": "Documents\\Spreadsheets",
+    ".csv": "Documents\\Data",
+    ".pptx": "Documents\\Presentations",
+    ".txt": "Documents\\Notes",
+    ".md": "Documents\\Notes",
+    ".png": "Pictures",
+    ".jpg": "Pictures",
+    ".jpeg": "Pictures",
+    ".webp": "Pictures",
+    ".gif": "Pictures",
+    ".svg": "Pictures\\Vectors",
+    ".mp4": "Videos",
+    ".mkv": "Videos",
+    ".mov": "Videos",
+    ".mp3": "Music",
+    ".wav": "Music",
+    ".flac": "Music",
+    ".exe": "Archive\\Installers",
+    ".msi": "Archive\\Installers",
+    ".msix": "Archive\\Installers",
+    ".apk": "Archive\\APKs",
+    ".zip": "Archive\\Compressed",
+    ".7z": "Archive\\Compressed",
+    ".rar": "Archive\\Compressed"
+  }
+}
